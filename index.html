@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="The Eternal Detective - A mystery-solving game combining classic detective fiction with philosophical wisdom from the Bhagavad Gita">
+    <title>The Eternal Detective - Mystery Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-container">
+                <div class="title-section">
+                    <h1 class="game-title">The Eternal Detective</h1>
+                    <p class="game-subtitle">Where Mystery Meets Wisdom</p>
+                    <div class="ornamental-divider"></div>
+                </div>
+
+                <nav class="main-nav">
+                    <button class="nav-button primary" id="new-game-btn">
+                        <span class="button-icon">🔍</span>
+                        <span class="button-text">Begin Investigation</span>
+                    </button>
+                    <button class="nav-button" id="continue-btn">
+                        <span class="button-icon">📖</span>
+                        <span class="button-text">Continue Case</span>
+                    </button>
+                    <button class="nav-button" id="cases-btn">
+                        <span class="button-icon">📚</span>
+                        <span class="button-text">Case Archive</span>
+                    </button>
+                    <button class="nav-button" id="settings-btn">
+                        <span class="button-icon">⚙️</span>
+                        <span class="button-text">Settings</span>
+                    </button>
+                    <button class="nav-button" id="achievements-btn">
+                        <span class="button-icon">🏆</span>
+                        <span class="button-text">Achievements</span>
+                    </button>
+                </nav>
+
+                <div class="quote-section">
+                    <p class="philosophical-quote">"The truth is not always what it appears to be, but it is always what
+                        it is."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Case Selection -->
+        <div id="case-selection" class="screen">
+            <div class="screen-header">
+                <button class="back-button" id="back-to-menu">← Back</button>
+                <h2 class="screen-title">Case Archive</h2>
+            </div>
+
+            <div class="cases-grid" id="cases-grid">
+                <!-- Cases will be dynamically loaded -->
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <button class="back-button" id="back-to-cases">← Cases</button>
+                <div class="case-info">
+                    <h3 class="case-title" id="current-case-title">Case Title</h3>
+                    <div class="progress-indicator">
+                        <span id="progress-text">Progress: 0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <!-- Investigation Panel -->
+                <div class="investigation-panel">
+                    <div class="panel-tabs">
+                        <button class="tab-button active" data-tab="story">Story</button>
+                        <button class="tab-button" data-tab="clues">Clues</button>
+                        <button class="tab-button" data-tab="suspects">Suspects</button>
+                        <button class="tab-button" data-tab="notes">Notes</button>
+                    </div>
+
+                    <div class="panel-content">
+                        <!-- Story Tab -->
+                        <div class="tab-pane active" id="story-tab">
+                            <div class="story-header-controls"
+                                style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+                                <button id="narrate-btn" class="icon-button" title="Read Aloud">🔊 Listen</button>
+                            </div>
+                            <div class="story-content" id="story-content">
+                                <p>Loading case details...</p>
+                            </div>
+                            <div class="story-actions" id="story-actions">
+                                <!-- Dynamic action buttons -->
+                            </div>
+                        </div>
+
+                        <!-- Clues Tab -->
+                        <div class="tab-pane" id="clues-tab">
+                            <div class="clues-grid" id="clues-grid">
+                                <p class="empty-state">No clues discovered yet. Investigate the scene carefully.</p>
+                            </div>
+                        </div>
+
+                        <!-- Suspects Tab -->
+                        <div class="tab-pane" id="suspects-tab">
+                            <div class="suspects-list" id="suspects-list">
+                                <p class="empty-state">No suspects identified yet.</p>
+                            </div>
+                        </div>
+
+                        <!-- Notes Tab -->
+                        <div class="tab-pane" id="notes-tab">
+                            <textarea class="notes-textarea" id="notes-textarea"
+                                placeholder="Record your deductions here..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deduction Panel -->
+                <div class="deduction-panel">
+                    <h4 class="panel-title">Make Your Deduction</h4>
+                    <div class="deduction-content" id="deduction-content">
+                        <p class="instruction-text">Gather enough evidence to make your final deduction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revelation Screen -->
+        <div id="revelation-screen" class="screen">
+            <div class="revelation-container">
+                <div class="revelation-header">
+                    <h2 class="revelation-title" id="revelation-title">The Truth Revealed</h2>
+                </div>
+
+                <div class="revelation-content">
+                    <div class="solution-section" id="solution-section">
+                        <!-- Solution details -->
+                    </div>
+
+                    <div class="wisdom-divider">
+                        <span class="divider-text">The Eternal Wisdom</span>
+                    </div>
+
+                    <div class="gita-section" id="gita-section">
+                        <!-- Bhagavad Gita lesson -->
+                    </div>
+
+                    <div class="revelation-actions">
+                        <button class="nav-button primary" id="next-case-btn">Next Case</button>
+                        <button class="nav-button" id="return-menu-btn">Return to Menu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-button" id="settings-back">← Back</button>
+                <h2 class="screen-title">Settings</h2>
+            </div>
+
+            <div class="settings-container">
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <span>Sound Effects</span>
+                        <input type="checkbox" id="sound-toggle" checked>
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <span>Music</span>
+                        <input type="checkbox" id="music-toggle" checked>
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <span>Narration</span>
+                        <input type="checkbox" id="narration-toggle" checked>
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <span>Difficulty</span>
+                        <select id="difficulty-select">
+                            <option value="easy">Novice Detective</option>
+                            <option value="medium" selected>Experienced Investigator</option>
+                            <option value="hard">Master Sleuth</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <button class="nav-button danger" id="reset-progress-btn">Reset All Progress</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Screen -->
+        <div id="achievements-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-button" id="achievements-back">← Back</button>
+                <h2 class="screen-title">Achievements</h2>
+            </div>
+            <div class="achievements-container" id="achievements-grid">
+                <!-- Dynamically loaded -->
+            </div>
+        </div>
+        <!-- Item Inspection Modal -->
+        <div id="inspection-modal" class="modal-overlay">
+            <div class="modal-content">
+                <button class="modal-close" id="modal-close">×</button>
+                <div class="modal-header">
+                    <span class="modal-icon" id="modal-icon"></span>
+                    <h3 class="modal-title" id="modal-title"></h3>
+                </div>
+                <div class="modal-body" id="modal-description"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
